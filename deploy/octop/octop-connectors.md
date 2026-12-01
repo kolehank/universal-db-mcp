@@ -2,6 +2,7 @@
 
 > 目标：octop（宿主进程）→ `127.0.0.1:3000` → universal-db-mcp → 只读库
 > 原则：**一个连接器 = 一个源 = 一把 key**。源在连接器配置里写死，专家能否用由 octop 授权。
+> 服务器部署（构建同步/systemd/安全基线）见 [../DEPLOYMENT.md](../DEPLOYMENT.md)。
 
 ## 0. 前置检查
 
@@ -74,4 +75,5 @@ journalctl -u universal-db-mcp -n 20 --no-pager   # 应无配置校验报错
 
 ## 6. 一条红线
 
-- `allowAdhocConnections` 保持 `false`：专家路径永远只走注册源。任何把原始 `type/host` 传进连接参数的尝试都会被拒（`ADHOC_DISABLED`）——这防止"专家被诱导后让 MCP 扫内网"。
+- `allowAdhocConnections` 保持 `false`（env 同样**不要设** `ALLOW_ADHOC_CONNECTIONS`）：专家路径永远只走注册源。任何把原始 `type/host` 传进连接参数的尝试都会被拒（`ADHOC_DISABLED`）——这防止"专家被诱导后让 MCP 扫内网"。
+- 若连接到达梦报 `ECONNREFUSED 127.0.0.1:5236`（dmdb 驱动默认值）：说明连接参数没传到适配器——先检查连接器是否漏带 `X-DB-Source` 头、是否误开了 adhoc 通道，而不是怀疑驱动不认 `host/port` 字段（运行时是支持的）。

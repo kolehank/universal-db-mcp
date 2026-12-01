@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # ============================================================
 # universal-db-mcp 服务器一键部署脚本（Linux, HTTP 模式）
+# 详细说明见同目录 DEPLOYMENT.md
 # 用法：
-#   1. 把整个 universal-db-mcp 目录传到服务器（或 git clone + npm ci）
+#   1. 构建并同步代码到服务器（注意 node_modules 平台问题，见 DEPLOYMENT.md §2）
+#      - 服务器可上网：rsync 排除 node_modules，服务器上 npm ci --ignore-scripts
+#      - 内网离线：用 Linux 容器（node:20）装好 node_modules 再整体同步
 #   2. 在服务器上以 root 执行本脚本
 #   3. 脚本最后会打印生成的 API key，记得改 env 里的数据库账号密码
 # ============================================================
